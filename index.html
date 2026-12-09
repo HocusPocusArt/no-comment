@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NO COMMENT — Stage 0.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111114;color:#eee;font:15px system-ui,sans-serif}main{max-width:680px;margin:48px auto;padding:24px}header{border-bottom:1px solid #444;padding-bottom:20px}small{color:#aaa;letter-spacing:2px}h1{font-size:clamp(38px,8vw,64px);letter-spacing:-3px;margin:10px 0}h2{font-size:24px;font-weight:500}textarea{width:100%;min-height:220px;background:#1d1d21;color:#eee;border:1px solid #555;padding:14px;resize:vertical;font:14px monospace}fieldset{border:0;padding:0;margin:24px 0}legend{margin-bottom:12px}label.option{display:block;border:1px solid #444;padding:13px;margin:8px 0;cursor:pointer}label.option:has(input:checked){border-color:#e35b65;background:#301c22}input[type=submit]{width:100%;background:#eee;color:#111;border:0;padding:16px;font-weight:bold;cursor:pointer}input[type=submit]:disabled{opacity:.5;cursor:wait}p{line-height:1.6;color:#aaa}a{color:#ddd}input{accent-color:#e35b65}
+</style></head>
+<body><main><header><small>TWIN MIRROR SHOW / INTEGRATION TEST 00.2</small><h1>NO COMMENT.</h1><small>POLYGRAPH SESSION / 001</small></header>
+<p>QUESTION 01</p><h2>Have you ever lied to protect your public image?</h2>
+<form id="interview" action="https://glow-up.forumactif.com/posting.forum" method="post" name="post">
+<input type="hidden" name="mode" value="reply"><input type="hidden" name="t" value="7"><input type="hidden" name="message" id="message">
+<label for="response">Your character's response</label><textarea id="response" required placeholder="Write your roleplay post, including HTML or BBCode..."></textarea>
+<fieldset><legend>How truthful is your character being? <small>PRIVATE</small></legend>
+<label class="option"><input type="radio" name="honesty" value="truth" required> Totally truthful</label>
+<label class="option"><input type="radio" name="honesty" value="mostlyTruth"> Mostly truthful</label>
+<label class="option"><input type="radio" name="honesty" value="mostlyLie"> Mostly a lie</label>
+<label class="option"><input type="radio" name="honesty" value="lie"> Totally a lie</label></fieldset>
+<p>The verdict will not be displayed here. This test submits a real reply to topic 7.</p><input type="submit" name="post" id="publish" class="mainoption" value="Submit response &amp; publish"><p id="status" role="status"></p></form>
+<p><a href="https://glow-up.forumactif.com/t7-petit-post-tmtc" target="_blank" rel="noopener">Open test topic</a> · Log in to the forum before submitting.</p></main>
+<script>
+const form=document.getElementById('interview');
+const rates={truth:.10,mostlyTruth:.35,mostlyLie:.65,lie:.90};
+let submitting=false;
+form.addEventListener('submit',event=>{
+ if(submitting){event.preventDefault();return;}
+ const response=document.getElementById('response').value;
+ const choice=form.querySelector('input[name="honesty"]:checked');
+ if(!response.trim()||!choice){event.preventDefault();return;}
+ const lie=Math.random()<rates[choice.value];
+ const verdict=lie?'LIE DETECTED':'TRUTH DETECTED';
+ const color=lie?'#d64550':'#25835d';
+ const result=`<div style="text-align:center;padding:20px;border:1px solid ${color};"><b>NO COMMENT — POLYGRAPH RECORD</b><br><strong style="color:${color};">${verdict}</strong></div>`;
+ document.getElementById('message').value=response+'\n\n'+result;
+ form.querySelectorAll('input[name="honesty"]').forEach(input=>input.disabled=true);
+ submitting=true;
+ // Keep the named submit button enabled so its value is included in the POST.
+ document.getElementById('status').textContent='Submitting to Forumactif…';
+});
+window.addEventListener('pageshow',event=>{if(event.persisted){submitting=false;form.querySelectorAll('input[name="honesty"]').forEach(input=>input.disabled=false);document.getElementById('publish').disabled=false;document.getElementById('message').value='';document.getElementById('status').textContent='Check the forum for your previous reply before submitting again.';}});
+</script></body></html>
